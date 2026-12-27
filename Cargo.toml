@@ -1,0 +1,17 @@
+[package]
+name = "spectral-gap-cert"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/SuperInstance/spectral-gap-cert"
+description = "Certified spectral gap and Cheeger bounds for graphs: exact conductance, residual eigenvalue enclosures, independently checkable certificates"
+homepage = "https://crates.io/crates/spectral-gap-cert"
+documentation = "https://docs.rs/spectral-gap-cert"
+readme = "README.md"
+keywords = ["spectral", "cheeger", "graph", "eigenvalue", "certificate"]
+categories = ["mathematics", "algorithms", "science"]
+
+[dependencies]
+
+[profile.release]
+overflow-checks = true
