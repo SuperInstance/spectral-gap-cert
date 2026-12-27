@@ -64,3 +64,16 @@ pub fn verify(g: &Graph, cert: &SpectralCertificate) -> bool
 ## When NOT to use
 
 Not for large graphs: exact conductance is exponential and `cheeger_exact`/`certify` refuse n > MAX_EXACT_N (24) rather than approximating silently - for a large-graph estimate with a residual certificate use spectral-gap. Not directed graphs, negative weights, self-loops, or isolated vertices (normalized Laplacian undefined). Dense adjacency-matrix storage by design: a certification tool, not a graph database.
+
+## Not this? Look next
+
+- Large graph, estimate is enough? Use `spectral-gap` (Lanczos + residual interval, no n<=24 refusal).
+- `certified-spectral-gap` is the deprecated duplicate of this crate - do not pick it even if a task names it.
+
+## Goes with
+
+Small graph -> `certify` -> certificate checked by an independent party with `verify(g, cert)` from the graph alone; `certifies_connected()` gates consensus/diffusion recipes that need connectivity with margin.
+
+## Help improve / expand
+
+Add a tampered-certificate test in `tests/` pinning `verify == false` for each mutated field; done = `cargo test` green.
