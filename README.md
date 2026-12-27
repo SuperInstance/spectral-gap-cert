@@ -75,6 +75,21 @@ weighted graphs.
 - Undirected weighted graphs only; directed expansion is a
   different theory.
 
+## Not this? Look next
+
+- Need λ₂ enclosure for larger graphs without exact conductance? Use [certified-spectral-gap](https://github.com/SuperInstance/certified-spectral-gap) (residual enclosure, Cheeger bounds, cannot-certify). Here exact conductance is exponential: n≤24, refused beyond rather than approximated.
+- Need Markov mixing time? [mixing-certificates](https://github.com/SuperInstance/mixing-certificates). Need Cayley closed forms? [spectral-cayley](https://github.com/SuperInstance/spectral-cayley). Undirected weighted only; f64 numerical certification, not interval proof.
+
+## Goes with
+
+Recipe: `Graph` → `certify(g) -> Result<SpectralCertificate, GraphError>` (witnessing cut + both enclosures carried separately) → independent `verify(g, cert)` → mixing bound via [mixing-certificates](https://github.com/SuperInstance/mixing-certificates) or diffusion pricing in [conservation-core](https://github.com/SuperInstance/conservation-core).
+
+## Help improve / expand
+
+- Fiedler sweep-cut upper bounds for n>24 as a separately named, weaker certificate type — never silently substituted for exact h.
+- Interval-arithmetic enclosure: state tolerance improvement measured on C₂₀/K₈.
+- A certificate whose witnessing cut conductance disagrees with stated h falsifies it — submit the graph.
+
 ## Where this fits
 
 The graph member of the certificate-and-honesty family:
